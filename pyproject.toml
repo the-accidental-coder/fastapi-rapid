@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fastapi-rapid"
+version = "0.1.0"
+description = "A Django-inspired CLI to scaffold FastAPI projects with batteries-included database models and auth."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Somnath Chakraborty" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Framework :: FastAPI",
+]
+dependencies = [
+    "click>=8.0.0",
+    "questionary>=2.0.0",
+    "rich>=13.0.0",
+    "jinja2>=3.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+fastapi-rapid = "fastapi_rapid.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fastapi_rapid"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [
+  "/venv",
+  "/demo_project-1",
+  "/.pytest_cache",
+  "/*.db",
+]
+
